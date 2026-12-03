@@ -165,14 +165,16 @@
                         </goals>
                         <configuration>
                             <rules>
+                            <!-- DEMO: Wrong Java version - requires 22 but Cloud Manager uses 21 -->
+                            <!-- Revert to [21,22) to fix -->
                             <requireJavaVersion>
-                                <version>[21,22)</version> <!-- Exactly Java 21 -->
-                                <message>Maven must be executed with Java 21.</message>
+                                <version>[22,23)</version>
+                                <message>Maven must be executed with Java 22. Cloud Manager uses Java 21 - this will fail in CI/CD. Fix: change to [21,22) for Java 21.</message>
                             </requireJavaVersion>
                             </rules>
                             <fail>true</fail>
                         </configuration>
-        </execution>                    
+        </execution>
                 </executions>
             </plugin>
             <!-- Maven Compiler Plugin -->
